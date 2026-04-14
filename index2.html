@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>枕朵素材下载中心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4263EB',
+            secondary: '#E8EEFF',
+            xhs: '#FE2C55',      // 小红书红色
+            kuaishou: '#00C65E'  // 快手绿色
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .btn-hover {
+        transition: all 0.2s ease;
+      }
+      .btn-hover:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(66, 99, 235, 0.2);
+      }
+      .img-loading {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+      }
+      @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      .carousel-item {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+      .carousel-item.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .logo-loaded {
+        animation: logoFadeIn 0.5s ease;
+      }
+      @keyframes logoFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-md mx-auto p-6 py-12">
+    <!-- 品牌区 -->
+      <div class="text-center mb-8">
+        <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-primary/20 overflow-hidden relative">
+            <!-- 第一层：稳定的公共CDN图片 -->
+            <img 
+              src="https://picsum.photos/seed/zdlogo/200/200" 
+              alt="枕朵LOGO" 
+              class="w-full h-full object-contain absolute inset-0" 
+              onload="this.classList.add('logo-loaded')" 
+              onerror="this.onerror=null; this.style.display='none'; this.parentElement.querySelector('.logo-svg').style.display='block'; this.parentElement.querySelector('.logo-fallback').style.display='none'">
+            
+            <!-- 第二层：内联SVG图标（备用） -->
+            <svg class="logo-svg w-full h-full absolute inset-0 hidden" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" onload="this.style.display='block'; this.parentElement.querySelector('.logo-fallback').style.display='none'" onerror="this.onerror=null; this.style.display='none'; this.parentElement.querySelector('.logo-fallback').style.display='flex'">
+              <rect x="10" y="10" width="80" height="80" rx="10" fill="#4263EB" opacity="0.2"/>
+              <text x="50" y="55" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#4263EB" text-anchor="middle">ZD</text>
+              <path d="M30,30 Q50,10 70,30 T30,70 T70,30" fill="none" stroke="#4263EB" stroke-width="2"/>
+            </svg>
+            
+            <!-- 第三层：纯文本备用 -->
+            <div class="logo-fallback text-primary font-bold text-2xl hidden items-center justify-center w-full h-full absolute inset-0">ZD</div>
+      </div>
+      <h1 class="text-2xl font-bold text-gray-800">枕朵新媒体运营中心</h1>
+      <p class="text-gray-500 mt-1">NFC碰一碰发视频</p>
+    </div>
+
+    <!-- 轮播图区域 -->
+    <div class="relative rounded-xl overflow-hidden mb-8 aspect-video bg-gray-100 shadow-md carousel-container">
+      <!-- 轮播图1（当前主图） -->
+      <div class="carousel-item active">
+        <img 
+          src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/6b36d63cce65420c9b68877bd5f5cb9f.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251022092038A414B41E3ECCF3A849D1&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1761700839&x-signature=zQEfVirlhfNabjl6TCO1un4QBwM%3D" 
+          alt="枕朵——碰一碰 同城AI零售" 
+          class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+          <div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+            <i class="fa fa-play text-white text-xl"></i>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 轮播指示器（可添加更多图片扩展轮播） -->
+      <div class="absolute bottom-3 right-3 flex gap-1">
+        <button class="w-2 h-2 rounded-full bg-white/60 carousel-indicator active" data-index="0"></button>
+      </div>
+    </div>
+
+    <!-- 素材下载容器 -->
+    <div class="bg-white rounded-xl p-5 shadow-sm mb-6">
+      <!-- 1. 文案模板分类 -->
+      <div class="mb-8">
+        <h3 class="text-xl font-medium text-primary mb-3 flex items-center">
+          <i class="fa fa-file-text mr-2"></i>文案模板
+        </h3>
+        
+        <!-- 文案区 -->
+        <div class="border border-gray-100 rounded-lg p-3 bg-gray-50 mb-4">
+          <p class="text-gray-800 text-sm mb-3" id="copy-text-1">
+            【舒适推荐】这家佛山枕朵记忆枕体验中心的新品太赞了！枕芯柔软又有支撑，睡感超棒～ 打卡还有惊喜哦～ #枕朵 #枕头推荐 #舒适睡眠 #周末去哪儿
+          </p>
+          <div class="flex gap-2">
+            <button class="copy-btn btn-hover px-3 py-1.5 bg-primary/10 text-primary text-sm rounded flex items-center" data-target="1">
+              <i class="fa fa-copy mr-1"></i>复制文案
+            </button>
+            <button class="random-btn btn-hover px-3 py-1.5 bg-secondary text-primary text-sm rounded flex items-center" data-type="1">
+              <i class="fa fa-random mr-1"></i>随机文案
+            </button>
+          </div>
+        </div>
+        
+        <!-- 下载按钮组（已更新下载地址） -->
+        <div class="grid grid-cols-1 gap-3">
+          <a href="#" target="_blank" class="btn-hover flex items-center justify-between bg-secondary text-primary py-3 px-4 rounded-lg" data-file-key="video1">
+            <div class="flex items-center">
+              <i class="fa fa-video-camera mr-3 text-lg"></i>
+              <div>
+                <div class="font-medium">探店片</div>
+                <div class="text-xs text-gray-500">宣传片.mp4（正在获取您的专属链接）</div>
+              </div>
+            </div>
+            <i class="fa fa-download"></i>
+          </a>
+          <a href="https://103.140.228.35:10241/down/e1VyNMPWuxDG.mp4" target="_blank" class="btn-hover flex items-center justify-between bg-secondary text-primary py-3 px-4 rounded-lg">
+            <div class="flex items-center">
+              <i class="fa fa-video-camera mr-3 text-lg"></i>
+              <div>
+                <div class="font-medium">种草样片</div>
+                <div class="text-xs text-gray-500">MP4 · 22MB</div>
+              </div>
+            </div>
+            <i class="fa fa-download"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. 门店素材分类（仅保留2项） -->
+      <div>
+        <h3 class="text-xl font-medium text-primary mb-3 flex items-center">
+          <i class="fa fa-shopping-bag mr-2"></i>门店素材
+        </h3>
+        
+        <!-- 文案区 -->
+        <div class="border border-gray-100 rounded-lg p-3 bg-gray-50 mb-4">
+          <p class="text-gray-800 text-sm mb-3" id="copy-text-2">
+            佛山枕朵记忆枕体验中心太好逛了！现场能试睡不同款记忆枕，店员还会讲解护颈知识，逛累了还有免费茶水～ 周末不知道去哪就来这！#枕朵体验店 #佛山探店 #周末去哪儿
+          </p>
+          <div class="flex gap-2">
+            <button class="copy-btn btn-hover px-3 py-1.5 bg-primary/10 text-primary text-sm rounded flex items-center" data-target="2">
+              <i class="fa fa-copy mr-1"></i>复制文案
+            </button>
+            <button class="random-btn btn-hover px-3 py-1.5 bg-secondary text-primary text-sm rounded flex items-center" data-type="2">
+              <i class="fa fa-random mr-1"></i>随机文案
+            </button>
+          </div>
+        </div>
+        
+        <!-- 下载按钮组（已更新下载地址） -->
+        <div class="grid grid-cols-1 gap-3">
+          <a href="https://103.140.228.35:10241/down/e1VyNMPWuxDG.mp4" target="_blank" class="btn-hover flex items-center justify-between bg-secondary text-primary py-3 px-4 rounded-lg">
+            <div class="flex items-center">
+              <i class="fa fa-image mr-3 text-lg"></i>
+              <div>
+                <div class="font-medium">门店环境图集</div>
+                <div class="text-xs text-gray-500">ZIP · 45MB</div>
+              </div>
+            </div>
+            <i class="fa fa-download"></i>
+          </a>
+          <a href="https://103.140.228.35:10241/down/e1VyNMPWuxDG.mp4" target="_blank" class="btn-hover flex items-center justify-between bg-secondary text-primary py-3 px-4 rounded-lg">
+            <div class="flex items-center">
+              <i class="fa fa-cube mr-3 text-lg"></i>
+              <div>
+                <div class="font-medium">产品图片集</div>
+                <div class="text-xs text-gray-500">ZIP · 38MB</div>
+              </div>
+            </div>
+            <i class="fa fa-download"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 社交媒体发布按钮组 -->
+    <div class="grid grid-cols-3 gap-3 mb-6">
+      <button id="douyin-btn" class="bg-primary text-white py-3 rounded-xl font-medium flex items-center justify-center shadow-md btn-hover">
+        <i class="fa fa-music mr-2"></i>抖音发布
+      </button>
+      <button id="xiaohongshu-btn" class="bg-xhs text-white py-3 rounded-xl font-medium flex items-center justify-center shadow-md btn-hover">
+        <i class="fa fa-book mr-2"></i>小红书发布
+      </button>
+      <button id="kuaishou-btn" class="bg-kuaishou text-white py-3 rounded-xl font-medium flex items-center justify-center shadow-md btn-hover">
+        <i class="fa fa-play-circle mr-2"></i>快手发布
+      </button>
+    </div>
+
+    <!-- 操作指引 -->
+    <div class="text-center text-gray-500 text-xs mt-6">
+      <p>若下载报错，可复制链接到手机浏览器打开</p>
+      <p class="mt-1">发布素材后向店员出示，可领取惊喜福利</p>
+    </div>
+  </div>
+
+  <!-- 提示弹窗 -->
+  <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg flex items-center z-50 hidden">
+    <i id="toast-icon" class="fa fa-check-circle mr-2 text-green-400"></i>
+    <span id="toast-text">操作成功</span>
+  </div>
+
+  <script>
+    // 差异化链接分配管理器 - 支持20个用户分别下载不同视频
+    const linkManager = {
+      // 存储各文件的备用链接列表
+      backupLinks: {
+        // 探店片备用链接列表（请确保这里有20个不同的链接）
+        'video1': [
+          'https://cowtransfer.com/s/49d4ff8b995e4c', // 用户1的链接
+          'https://example.com/user2.mp4',            // 用户2的链接
+          'https://example.com/user3.mp4',            // 用户3的链接
+          'https://example.com/user4.mp4',            // 用户4的链接
+          'https://example.com/user5.mp4',            // 用户5的链接
+          'https://example.com/user6.mp4',            // 用户6的链接
+          'https://example.com/user7.mp4',            // 用户7的链接
+          'https://example.com/user8.mp4',            // 用户8的链接
+          'https://example.com/user9.mp4',            // 用户9的链接
+          'https://example.com/user10.mp4',           // 用户10的链接
+          'https://example.com/user11.mp4',           // 用户11的链接
+          'https://example.com/user12.mp4',           // 用户12的链接
+          'https://example.com/user13.mp4',           // 用户13的链接
+          'https://example.com/user14.mp4',           // 用户14的链接
+          'https://example.com/user15.mp4',           // 用户15的链接
+          'https://example.com/user16.mp4',           // 用户16的链接
+          'https://example.com/user17.mp4',           // 用户17的链接
+          'https://example.com/user18.mp4',           // 用户18的链接
+          'https://example.com/user19.mp4',           // 用户19的链接
+          'https://example.com/user20.mp4'            // 用户20的链接
+          // 请确保替换为实际可用的20个不同链接
+        ]
+      },
+      
+      // 用户专属文案库 - 与链接一一对应
+      userTextLib: [
+        "【专属推荐1】佛山枕朵记忆枕体验中心的第一款新品太赞了！专为改善颈椎不适设计，睡了一周脖子真的轻松很多～ #枕朵 #枕头推荐 #颈椎护理", // 用户1专属文案
+        "【专属推荐2】超爱这款佛山枕朵记忆枕！第二款新品材质特别透气，夏天睡也不闷热，完美贴合颈部曲线 #舒适睡眠 #枕朵体验 #健康生活", // 用户2专属文案
+        "【专属推荐3】第三款枕朵记忆枕给我的惊喜太大了！支撑力和柔软度刚好平衡，失眠的我终于能睡整觉了 #好枕推荐 #深度睡眠 #枕朵", // 用户3专属文案
+        "【专属推荐4】第四款枕朵记忆枕体验感满分！回弹慢却有力，颈椎得到充分放松，早上起来神清气爽 #记忆枕 #枕朵体验中心 #护颈神器", // 用户4专属文案
+        "【专属推荐5】第五款枕朵记忆枕真的改变了我的睡眠质量！材质亲肤不刺激，侧睡仰睡都舒适 #健康睡眠 #枕朵佛山店 #好枕分享", // 用户5专属文案
+        "【专属推荐6】第六款枕朵记忆枕太适合我了！高度可调节，根据自己的需求找到最舒适的支撑点 #枕朵 #舒适枕头 #睡眠改善", // 用户6专属文案
+        "【专属推荐7】第七款枕朵记忆枕的材质太棒了！慢回弹科技，头颈部压力均匀分布，颈椎不适明显改善 #颈椎护理 #枕朵 #深度睡眠", // 用户7专属文案
+        "【专属推荐8】第八款枕朵记忆枕是我的睡眠救星！超柔软面料，透气不闷汗，夏天也能安心睡 #枕朵体验中心 #舒适睡眠 #好枕推荐", // 用户8专属文案
+        "【专属推荐9】第九款枕朵记忆枕真的值得一试！人体工学设计，完美贴合颈部曲线，缓解一天的疲劳 #记忆枕 #枕朵佛山店 #护颈", // 用户9专属文案
+        "【专属推荐10】第十款枕朵记忆枕太神奇了！睡感柔软却有支撑力，辗转反侧次数明显减少 #改善睡眠 #枕朵 #好睡眠好物", // 用户10专属文案
+        "【专属推荐11】第十一款枕朵记忆枕带来惊喜体验！慢回弹材质，适应各种睡姿，早上起来精神倍儿好 #睡眠质量提升 #枕朵体验 #护颈枕头", // 用户11专属文案
+        "【专属推荐12】第十二款枕朵记忆枕材质太舒服了！亲肤透气，缓解颈椎压力，晚上睡眠质量大大提升 #舒适生活 #枕朵 #好枕分享", // 用户12专属文案
+        "【专属推荐13】第十三款枕朵记忆枕真的改变了我的睡眠！科学高度设计，侧睡再也不会落枕 #枕朵 #改善睡眠 #颈椎健康", // 用户13专属文案
+        "【专属推荐14】第十四款枕朵记忆枕太赞了！分区设计，头部颈部都得到完美支撑，睡眠更安稳 #记忆枕推荐 #枕朵体验中心 #健康睡眠", // 用户14专属文案
+        "【专属推荐15】第十五款枕朵记忆枕给我的睡眠带来惊喜！弹性适中，压力分散，颈椎压力明显减轻 #枕朵 #舒适枕头 #睡眠改善", // 用户15专属文案
+        "【专属推荐16】第十六款枕朵记忆枕真的值得推荐！科技面料，透气排湿，保持整夜干爽舒适 #好枕分享 #枕朵佛山店 #深度睡眠", // 用户16专属文案
+        "【专属推荐17】第十七款枕朵记忆枕是我的睡眠神器！人体工学设计，无论怎么翻身都能很好支撑颈椎 #颈椎护理 #枕朵 #改善睡眠", // 用户17专属文案
+        "【专属推荐18】第十八款枕朵记忆枕体验感太棒了！柔软而不塌陷，给头部颈部带来稳定支撑 #枕朵 #舒适睡眠 #好枕推荐", // 用户18专属文案
+        "【专属推荐19】第十九款枕朵记忆枕太适合我了！独特的慢回弹技术，让整个头颈都放松下来 #记忆枕 #枕朵体验中心 #睡眠质量", // 用户19专属文案
+        "【专属推荐20】第二十款枕朵记忆枕真的改变了我！完美贴合颈部曲线，缓解颈椎疲劳，睡眠质量明显提升 #枕朵 #健康睡眠 #舒适生活" // 用户20专属文案
+        // 每个用户的专属文案与对应的下载链接一一对应
+      ],
+      
+      // 用户唯一标识符
+      userId: null,
+      
+      // 为用户生成或获取唯一ID
+      getUserId() {
+        // 检查是否已有存储的用户ID
+        if (this.userId === null) {
+          // 尝试从localStorage获取
+          this.userId = localStorage.getItem('videoDownloadUserId');
+          
+          // 如果没有存储的ID，则创建新ID
+          if (!this.userId) {
+            // 生成一个基于当前时间戳和随机数的ID
+            this.userId = Math.floor(Math.random() * 20); // 0-19范围内的随机数，对应20个用户
+            // 存储用户ID，确保同一用户下次访问使用相同链接
+            localStorage.setItem('videoDownloadUserId', this.userId);
+          } else {
+            // 将字符串转为数字
+            this.userId = parseInt(this.userId, 10);
+          }
+        }
+        return this.userId;
+      },
+      
+      // 获取分配给当前用户的链接索引
+      getUserLinkIndex(fileKey) {
+        const userId = this.getUserId();
+        const links = this.backupLinks[fileKey] || [];
+        // 根据用户ID计算对应的链接索引
+        // 如果链接数量少于20，则循环使用
+        return userId % links.length;
+      },
+      
+      // 获取分配给当前用户的链接
+      getUserLink(fileKey) {
+        const links = this.backupLinks[fileKey] || [];
+        const index = this.getUserLinkIndex(fileKey);
+        return links[index] || null;
+      },
+      
+      // 获取用户专属文案
+      getUserText() {
+        const userId = this.getUserId();
+        return this.userTextLib[userId] || this.userTextLib[0];
+      },
+      
+      // 设置用户专属文案到界面上
+      setUserText() {
+        const userText = this.getUserText();
+        const textElement = document.getElementById('copy-text-1');
+        if (textElement) {
+          textElement.textContent = userText;
+        }
+      },
+      
+      // 记录每个文件已尝试过的链接索引
+      triedIndexes: {},
+      
+      // 重置尝试记录
+      resetTriedLinks(fileKey) {
+        this.triedIndexes[fileKey] = new Set();
+      },
+      
+      // 尝试下一个备用链接（当用户链接不可用时）
+      tryNextLink(fileKey) {
+        const links = this.backupLinks[fileKey] || [];
+        if (links.length === 0) return null;
+        
+        // 确保尝试记录已初始化
+        if (!this.triedIndexes[fileKey]) {
+          this.resetTriedLinks(fileKey);
+        }
+        
+        // 从当前索引开始查找下一个未尝试过的链接
+        const startIndex = this.getUserLinkIndex(fileKey);
+        let currentIndex = startIndex;
+        
+        // 尝试查找一个未尝试过的链接
+        do {
+          currentIndex = (currentIndex + 1) % links.length;
+          // 如果找到未尝试过的链接
+          if (!this.triedIndexes[fileKey].has(currentIndex)) {
+            this.triedIndexes[fileKey].add(currentIndex);
+            return links[currentIndex];
+          }
+        } while (currentIndex !== startIndex); // 如果回到起点，说明所有链接都尝试过了
+        
+        // 重置尝试记录，重新开始
+        this.resetTriedLinks(fileKey);
+        // 避开用户原始链接
+        currentIndex = (startIndex + 1) % links.length;
+        this.triedIndexes[fileKey].add(currentIndex);
+        return links[currentIndex];
+      },
+      
+      // 初始化下载按钮
+      initDownloadButtons() {
+        // 为所有带有data-file-key属性的下载按钮添加处理
+        document.querySelectorAll('a[data-file-key]').forEach(button => {
+          const fileKey = button.dataset.fileKey;
+          const userLink = this.getUserLink(fileKey);
+          const userId = this.getUserId() + 1; // 转为1-20的用户编号
+          
+          // 更新按钮显示的用户信息
+          const infoElement = button.querySelector('.text-xs');
+          if (infoElement) {
+            infoElement.textContent = `宣传片.mp4 (用户专属链接 ${userId}/20)`;
+          }
+          
+          // 重置尝试记录
+          this.resetTriedLinks(fileKey);
+          
+          button.addEventListener('click', function(e) {
+            e.preventDefault();
+            let currentAttempt = 0;
+            const maxAttempts = 5; // 最大尝试次数
+            
+            // 递归尝试链接的函数
+            const tryNextAvailableLink = () => {
+              if (currentAttempt >= maxAttempts) {
+                // 达到最大尝试次数
+                showToast('已尝试所有备用链接，请稍后再试', false);
+                return;
+              }
+              
+              currentAttempt++;
+              let testUrl;
+              
+              // 第一次尝试使用用户专属链接
+              if (currentAttempt === 1) {
+                testUrl = linkManager.getUserLink(fileKey);
+                showToast(`正在打开您的专属链接 (${userId}/20)...`);
+              } else {
+                // 后续尝试使用其他备用链接
+                testUrl = linkManager.tryNextLink(fileKey);
+                showToast(`正在尝试备用链接 ${currentAttempt-1}...`, false);
+              }
+              
+              // 尝试在新窗口打开链接
+              const newWindow = window.open(testUrl, '_blank');
+              
+              // 设置一个延迟检查窗口状态
+              setTimeout(() => {
+                // 如果用户关闭了窗口或窗口打开失败，立即尝试下一个链接
+                if (!newWindow || newWindow.closed) {
+                  showToast('链接打开失败，正在尝试其他链接...', false);
+                  tryNextAvailableLink();
+                }
+              }, 2000); // 2秒后检查
+            };
+            
+            // 开始尝试链接
+            tryNextAvailableLink();
+          });
+        });
+      }
+    };
+    
+    // 简化的图片处理，现在LOGO使用直接加载方式
+
+    // 2. 轮播图功能
+    const indicators = document.querySelectorAll('.carousel-indicator');
+    const items = document.querySelectorAll('.carousel-item');
+    
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => {
+        // 移除所有active类
+        items.forEach(item => item.classList.remove('active'));
+        indicators.forEach(ind => ind.classList.remove('active', 'bg-white'));
+        indicators.forEach(ind => ind.classList.add('bg-white/60'));
+        
+        // 添加当前active类
+        items[index].classList.add('active');
+        indicator.classList.add('active', 'bg-white');
+        indicator.classList.remove('bg-white/60');
+      });
+    });
+
+    // 3. 文案库（更新为记忆枕相关）
+    const randomTextLib = {
+      1: [
+        "【舒适推荐】这家佛山枕朵记忆枕体验中心的新品太赞了！枕芯柔软又有支撑，睡感超棒～ 打卡还有惊喜哦～ #枕朵 #枕头推荐 #舒适睡眠 #周末去哪儿",
+        "终于找到合适的枕头了！佛山枕朵记忆枕体验中心的新品支撑力满分，睡眠质量都提升了～ 推荐给失眠的朋友 #好枕推荐 #枕朵体验 #深度睡眠",
+        "佛山枕朵记忆枕体验中心的新款太舒服了！材质亲肤透气，完美贴合颈部曲线，试睡后立马入手～ #记忆枕推荐 #枕朵 #健康睡眠"
+      ],
+      2: [
+        "佛山枕朵记忆枕体验中心太好逛了！现场能试睡不同款记忆枕，店员还会讲解护颈知识，逛累了还有免费茶水～ 周末不知道去哪就来这！#枕朵体验店 #佛山探店 #周末去哪儿",
+        "强烈推荐佛山这家枕朵记忆枕体验中心！可以亲身试睡各种枕头，店员超专业，还学到了不少护颈小知识 #佛山好去处 #枕朵 #护颈指南",
+        "周末打卡佛山枕朵记忆枕体验中心，环境舒适，枕头种类超多，还能免费体验，适合带家人一起来 #枕朵佛山店 #周末探店 #健康生活"
+      ]
+    };
+
+    // 4. 显示提示弹窗
+    function showToast(text, isSuccess = true) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const toastIcon = document.getElementById('toast-icon');
+      
+      toastText.textContent = text;
+      toastIcon.className = isSuccess ? "fa fa-check-circle mr-2 text-green-400" : "fa fa-exclamation-circle mr-2 text-yellow-400";
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    // 5. 复制文案功能
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = `copy-text-${btn.dataset.target}`;
+        const text = document.getElementById(targetId).textContent;
+        
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('文案已复制'))
+          .catch(() => showToast('复制失败，请手动复制', false));
+      });
+    });
+
+    // 6. 随机文案功能
+    document.querySelectorAll('.random-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.type;
+        const textList = randomTextLib[type];
+        const randomIndex = Math.floor(Math.random() * textList.length);
+        const targetId = `copy-text-${type}`;
+        
+        document.getElementById(targetId).textContent = textList[randomIndex];
+        showToast('文案已更新');
+      });
+    });
+
+    // 7. 社交媒体跳转功能
+    function openSocialApp(scheme, name) {
+      // 获取用户专属文案
+      const userText = linkManager.getUserText();
+      const encodedText = encodeURIComponent(userText);
+      let url;
+      
+      // 根据不同平台构建跳转链接
+      switch(scheme) {
+        case 'douyin':
+          url = `snssdk1128://create/video?title=${encodedText}`;
+          break;
+        case 'xiaohongshu':
+          url = `xiaohongshu://notes/edit?content=${encodedText}`;
+          break;
+        case 'kuaishou':
+          url = `kuaishou://edit?text=${encodedText}`;
+          break;
+      }
+      
+      try {
+        window.location.href = url;
+        setTimeout(() => showToast(`若未跳转，请手动打开${name}`, false), 1500);
+      } catch (err) {
+        showToast(`请手动打开${name}上传素材`, false);
+      }
+    }
+
+    // 绑定按钮事件
+    document.getElementById('douyin-btn').addEventListener('click', () => {
+      openSocialApp('douyin', '抖音');
+    });
+    
+    document.getElementById('xiaohongshu-btn').addEventListener('click', () => {
+      openSocialApp('xiaohongshu', '小红书');
+    });
+    
+    document.getElementById('kuaishou-btn').addEventListener('click', () => {
+      openSocialApp('kuaishou', '快手');
+    });
+    
+    // 初始化链接管理器
+      document.addEventListener('DOMContentLoaded', () => {
+        // 初始化链接管理器
+        const userId = linkManager.getUserId() + 1; // 1-20的用户编号
+        
+        // 显示用户专属文案到界面
+        linkManager.setUserText();
+        
+        // 显示用户信息提示
+        showToast(`欢迎用户${userId}/20，系统已为您分配专属视频和文案`);
+        
+        // 初始化下载按钮事件
+        linkManager.initDownloadButtons();
+        
+        // 为探店片下载按钮添加更清晰的提示
+        const videoButton = document.querySelector('a[data-file-key="video1"]');
+        if (videoButton) {
+          // 添加悬停提示
+          videoButton.setAttribute('title', `您是用户${userId}/20，点击下载您的专属视频`);
+        }
+      });
+  </script>
+</body>
+</html>
